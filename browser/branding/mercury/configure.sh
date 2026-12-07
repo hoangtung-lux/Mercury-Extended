@@ -4,6 +4,6 @@
 
 MOZ_APP_NAME=mercury
 MOZ_APP_BASENAME=Mercury
-MOZ_APP_DISPLAYNAME=Mercury
+MOZ_APP_DISPLAYNAME="Mercury Extended"
 MOZ_APP_REMOTINGNAME=com.alex313031.mercury
 MOZ_MACBUNDLE_ID=com.alex313031.mercury

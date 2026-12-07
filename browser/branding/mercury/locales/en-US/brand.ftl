@@ -14,9 +14,9 @@
 ## brand unaltered in prominent UI positions.
 ##
 -brand-shorter-name = Mercury
--brand-short-name = Mercury
--brand-shortcut-name = Mercury
--brand-full-name = Mercury
+-brand-short-name = Mercury Extended
+-brand-shortcut-name = Mercury Extended
+-brand-full-name = Mercury Extended
 # This brand name can be used in messages where the product name must remain
 # unchanged across different release variants.
 -brand-product-name = Mercury

@@ -23,8 +23,28 @@ Environment variables:
 """
 
 
+def ensure_pgo_clobber_safe(source_directory) -> None:
+    """Clobber stale objdir before PGO starts so AUTOCLOBBER cannot wipe merged.profdata."""
+    source_clobber = source_directory / "CLOBBER"
+    if not source_clobber.exists():
+        return
+    source_mtime = source_clobber.stat().st_mtime
+    for objdir in source_directory.glob("obj-*"):
+        if not objdir.is_dir():
+            continue
+        obj_clobber = objdir / "CLOBBER"
+        if not obj_clobber.exists() or obj_clobber.stat().st_mtime < source_mtime:
+            print(
+                f"Detected stale objdir ({objdir.name}); running mach clobber before build...",
+                flush=True,
+            )
+            run(mach_command(["clobber"]), cwd=source_directory)
+            break
+
+
 def build() -> None:
     source_directory = configured_checkout()
+    ensure_pgo_clobber_safe(source_directory)
     print("Building Mercury...", flush=True)
     run(mach_command(["build", "-v"]), cwd=source_directory)
     print("\nBuild completed.")

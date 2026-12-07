@@ -9,7 +9,7 @@
 # BrandFullNameInternal is used for some registry and file system values
 # instead of BrandFullName and typically should not be modified.
 !define BrandFullNameInternal "Mercury"
-!define BrandFullName         "Mercury"
+!define BrandFullName         "Mercury Extended"
 !define CompanyName           "Alex313031"
 !define URLInfoAbout          "https://github.com/Alex313031/Mercury#readme"
 !define URLUpdateInfo         "https://github.com/Alex313031/Mercury/releases"

@@ -41,6 +41,10 @@ PROFILE_CONFIGS: dict[str, tuple[str, str]] = {
     "--win-sse4": ("Windows native SSE4.1", "mozconfig-win-sse4"),
     "--avx2": ("Linux AVX2", "mozconfig-avx2"),
     "--win-avx2": ("Windows native AVX2", "mozconfig-win-avx2"),
+    "--win-zen4": (
+        "Windows native AMD Zen 4 (Full LTO + PGO + sccache)",
+        "mozconfig-win-zen4",
+    ),
     "--debug": ("Linux debug AVX", "mozconfig-debug"),
     "--win-debug": ("Windows debug AVX", "mozconfig-win-debug"),
     "--mac": ("macOS x64", "mozconfig-macos-x64"),
@@ -98,6 +102,7 @@ Profiles:
   --win-sse3          Windows native SSE3
   --win-sse4          Windows native SSE4.1
   --win-avx2          Windows native AVX2
+  --win-zen4          Windows native AMD Zen 4 (Full LTO + PGO + sccache)
   --win-debug         Windows debug AVX
   --cross             Windows MinGW AVX
   --cross-avx2        Windows MinGW AVX2

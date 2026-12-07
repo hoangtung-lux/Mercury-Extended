@@ -87,6 +87,10 @@
     {
       "file": "mercury-snappy-clang-cl-bmi2.patch",
       "roles": []
+    },
+    {
+      "file": "mercury-extended-preferences.patch",
+      "roles": []
     }
   ]
 }

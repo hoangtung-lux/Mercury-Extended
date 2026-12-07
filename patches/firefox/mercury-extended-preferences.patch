@@ -1,0 +1,50 @@
+diff --git a/browser/app/profile/firefox.js b/browser/app/profile/firefox.js
+--- a/browser/app/profile/firefox.js
++++ b/browser/app/profile/firefox.js
+@@ -3753,3 +3753,45 @@ pref("identity.fxaccounts.toolbar.pxiToolbarEnabled.vpnEnabled", false);
+ 
+ // Expose the experimental-preferences DevTools button in official builds too.
+ pref("devtools.command-button-experimental-prefs.enabled", true);
++
++// Mercury Extended defaults (AMD Radeon 780M, userChrome, AI-free, Fast & Clean).
++
++// A4: Hardware GPU / Media acceleration (WebGPU, WebRender, AV1/HEVC, Zero-copy NV12).
++pref("dom.webgpu.enabled", true);
++pref("gfx.webrender.compositor", true);
++pref("media.hardware-video-decoding.enabled", true);
++pref("media.wmf.zero-copy-nv12-textures", true);
++pref("media.av1.enabled", true);
++pref("media.hevc.enabled", true);
++
++// B4: Enable userChrome.css / userContent.css customization.
++pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
++
++// B5: Disable Firefox 153 AI/ML bloat (preserves offline Firefox Translations).
++pref("browser.ml.enable", false);
++pref("browser.ml.chat.enabled", false);
++pref("browser.ml.chat.sidebar", false);
++pref("browser.ml.chat.menu", false);
++pref("browser.ml.chat.page", false);
++pref("browser.ml.chat.shortcuts", false);
++pref("browser.ml.linkPreview.enabled", false);
++pref("browser.tabs.groups.smart.enabled", false);
++pref("browser.tabs.groups.smart.userEnabled", false);
++
++// C2: Fast & Clean networking (re-enable prefetch and speculative connections).
++pref("network.dns.disablePrefetch", false);
++pref("network.prefetch-next", true);
++pref("network.http.speculative-parallel-limit", 6);
++
++// C3: Practical privacy without breaking web compatibility.
++pref("cookiebanners.service.mode", 2);
++pref("cookiebanners.service.mode.privateBrowsing", 2);
++pref("privacy.query_stripping.enabled", true);
++pref("privacy.query_stripping.enabled.pbmode", true);
++pref("privacy.query_stripping.strip_list", "uls_trackid utm_campaign utm_content utm_medium utm_source utm_term d_id");
++pref("network.trr.mode", 2);
++pref("doh-rollout.disable-heuristics", true);
++pref("browser.search.suggest.enabled", false);
++pref("browser.urlbar.showSearchSuggestionsFirst", false);
++pref("browser.urlbar.suggest.recentsearches", false);
++pref("browser.urlbar.suggest.searches", false);
++pref("browser.urlbar.suggest.trending", false);
