@@ -83,6 +83,10 @@
       "roles": [
         "windows-sfx"
       ]
+    },
+    {
+      "file": "mercury-snappy-clang-cl-bmi2.patch",
+      "roles": []
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "firefox": {
-    "version": "153.0.3",
-    "release": "FIREFOX_153_0_3_RELEASE",
-    "commit": "0c39e9282688363f5028d0541c17784f7fa5117c"
+    "version": "153.8.0esr",
+    "release": "FIREFOX_153_8_0esr_RELEASE",
+    "commit": "7a005ddca7c1e2b14706aca399520a822055164a"
   },
   "l10n": {
     "commit": "6795ea14a5bd5ed79a930e6759823c7236476ae4"
