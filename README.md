@@ -2,6 +2,8 @@
 
 <img src="browser/branding/mercury/default256.png" width="96" alt="Mercury Extended logo">
 
+*Native support for AMD (Zen 4 / Radeon).*
+
 A Windows x64 fork of [Mercury](https://github.com/gz83/Mercury) (originally by [Alex313031](https://github.com/Alex313031/Mercury)), rebased onto **Firefox 153.8.0esr** (`7a005ddca7c1e2b14706aca399520a822055164a`) and compiled natively for **AMD Zen 4** with Full LTO and PGO.
 
 > **CPU requirement:** The `--win-zen4` release binaries are compiled with `-march=znver4` and Rust `-C target-cpu=znver4` (AVX-512, FMA, BMI2, VAES, SHA). They require an **AMD Zen 4 or newer CPU** (Ryzen 7000/8000/9000 series) and will crash with an illegal instruction error on older x64 processors. For older CPUs, build with `--win-avx2`.
