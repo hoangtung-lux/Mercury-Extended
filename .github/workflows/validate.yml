@@ -1,0 +1,29 @@
+name: Validate Mercury source
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Check Python syntax
+        run: python -m compileall -q .
+
+      - name: Validate release metadata and patch manifest
+        run: python -c "import release_config; print(release_config.FIREFOX_VERSION, len(release_config.PATCH_FILES))"
